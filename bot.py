@@ -295,8 +295,8 @@ def run_cycle(venue, state, commit8, dry_run):
         delta = target_qty - current_qty
         # Materiality: skip dust and small drift to save fees/churn,
         # but always allow a full flatten while halted.
-        material = max(MIN_TRADE_USD, 0.0025 * equity,
-                       0.5 * abs(targets[symbol]) * equity)
+        material = max(MIN_TRADE_USD, 0.0015 * equity,
+                       0.3 * abs(targets[symbol]) * equity)
         if abs(delta) * price < material and not (halted and current_qty):
             log(f"{symbol} hold current={current_qty:.6f} "
                 f"target={target_qty:.6f} (drift below materiality)")
