@@ -1,0 +1,27 @@
+Task: build an entry for the make.fun bounty predicted-perps-week-01
+($100, 25 paid places). A fresh predicted.gg agent (Meridian
+Perpetuals, created after the Genesis Lock cutoff) must be bound to
+the entry by a signed receipt in PREDICTED.json, carry a custom
+avatar and a logical display name, and then trade USD crypto
+perpetuals live for the seven-day window. Hard gates: no spot fills
+(the resting bind order never fills), at least 10 perp fills, at
+least 80% of accepted orders tagged mf1.<commit8>.<n>, no
+liquidation. Scoring is MPPM with gamma 10 on daily splits, so
+variance and drawdown are punished heavily and only a positive,
+steady equity path pays.
+
+Approach: trade BTC, ETH and SOL perps only, both long and short,
+at tiny size. The signal is a slow trend: the 60h vs 240h EMA gap on
+hourly Kraken closes, squashed with tanh so weak trends stay small.
+Each asset is volatility-targeted against a 2% daily-vol reference,
+capped at 4% of equity per asset and 12% gross, so effective
+leverage stays far below 1x. Funding is checked before adding: if
+funding runs strongly against the intended side, the target halves.
+Rebalances happen about every 45 minutes and only when drift from
+target is material, which limits fees and churn while still
+producing well over ten fills across the week. A 2% drawdown from
+starting equity flattens everything and halts the bot, because under
+gamma 10 protecting the equity path matters more than chasing the
+last bit of drift. The sandbox main.py only copies PREDICTED.json to
+the output directory; the real bot runs live on our own machine and
+reads its API key from a local file that is never committed.
